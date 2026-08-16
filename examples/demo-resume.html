@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>王小明 - 个人简历</title>
+<style>
+  :root {
+    --blue-700: #1a4d80;
+    --blue-600: #2b6cb0;
+    --blue-500: #3d7fc4;
+    --blue-100: #eaf2fb;
+    --blue-50:  #f5f9ff;
+    --line:     #d6e5f5;
+    --ink:      #2b2b2b;
+    --muted:    #55606d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.5;
+    background: #eceff3;
+  }
+  @page { size: A4; margin: 0; }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 13mm 14mm 12mm;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 7px;
+    border-bottom: 2.5px solid var(--blue-600);
+    margin-bottom: 8px;
+  }
+  .header-left { flex: 1; }
+  .doc-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--blue-600);
+    border: 1px solid var(--blue-600);
+    border-radius: 3px;
+    padding: 1px 8px;
+    margin-bottom: 6px;
+  }
+  .name {
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--blue-700);
+    letter-spacing: 2px;
+    line-height: 1.15;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 3px;
+    margin-top: 8px;
+  }
+  .info-item { display: flex; }
+  .info-item .label {
+    color: var(--blue-600);
+    font-weight: 700;
+    white-space: nowrap;
+    width: 52px;
+  }
+  .info-item .value { color: var(--ink); }
+  .header-photo {
+    width: 27mm;
+    flex: 0 0 27mm;
+    margin-left: 14px;
+  }
+  .header-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+
+  .section { margin-bottom: 6px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-700);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    background: var(--blue-600);
+    border-radius: 2px;
+    margin-right: 7px;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 9px;
+  }
+
+  .courses-text { color: var(--ink); text-align: justify; }
+
+  table.skills {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.skills th, table.skills td {
+    border: 1px solid var(--line);
+    padding: 3px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.skills thead th {
+    background: var(--blue-600);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  table.skills thead th:first-child { width: 26mm; }
+  table.skills tbody th {
+    background: var(--blue-50);
+    color: var(--blue-700);
+    font-weight: 700;
+    white-space: nowrap;
+    width: 26mm;
+  }
+  table.skills tbody tr:nth-child(even) th { background: #edf4fc; }
+  table.skills tbody td { color: var(--muted); }
+
+  .project { margin-bottom: 6px; }
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .project-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-700);
+  }
+  .meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .meta .chip {
+    font-size: 10.5px;
+    color: var(--blue-600);
+    background: var(--blue-100);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0 6px;
+    line-height: 1.7;
+  }
+  .p-line { color: var(--muted); text-align: justify; margin-bottom: 2px; }
+  .p-line b { color: var(--ink); }
+  .p-sub { font-weight: 700; color: var(--blue-700); margin: 2px 0 1px; }
+  ul.p-list { margin: 0 0 2px 4px; list-style: none; }
+  ul.p-list li {
+    position: relative;
+    padding-left: 12px;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+  ul.p-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    background: var(--blue-500);
+    border-radius: 50%;
+  }
+
+  .plain { color: var(--muted); text-align: justify; }
+  .dir-line { color: var(--muted); text-align: justify; margin-bottom: 2px; }
+  ul.dir-list { margin: 2px 0 2px 4px; list-style: none; }
+  ul.dir-list li {
+    position: relative;
+    padding-left: 14px;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+  ul.dir-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    background: var(--blue-500);
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 第一页 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      <span class="doc-tag">个人简历</span>
+      <div class="name">王小明</div>
+    </div>
+    <div class="header-photo"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAHMAZADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7iooorYzCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoqC6vLWxtjPdzpDGP4nOMnGcD1PB4FcnqXjsLJ5elWyuAeZZwcN16KDn0OSfwq4wlLYmU1Hc7Oqs2padbzNDPqFrFIvVHlVSO/QmvLr3WtV1FSt3fSuhABQHapwc8qMA81QrdYbuzF1+yPUP+Et8Pf9BD/yE/8A8TR/wlvh7/oIf+Qn/wDia8voq/q8SfbyPXYdY0q48sQ6las0mNqeaAxJ6DHXPtV2vFauWWq6jpzA2V5LEAS2wHKkkYyVPB/KoeG7MpV+6PXqK4XTvHc6ME1S2WVMAeZCMN06kE4OTjpjHNdhY6jY6lCZbG5SZR1A4K9eoPI6HrWE6co7msZqWxaoooqCwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArD13xLaaRG8MbLNe4G2LnC57sf6denrmoPEviVNKjNnZsr3rDr1EQPc+/oPxPbPnTu8kjSSOzuxLMzHJJPcmuilR5tZGNSrbRFrUdTvdUujPeTM5ySqZ+VM9lHboP61ToorrStojlbuFFFFMAooooAKKKKACp7W8urG5E9pO8Mg/iQ4yM5wfUcDg1BRQB6NoPi231LbbXxS3u2baoAOyTPTHoe2CeeMdcDpK8VrvPC/ij7Ts03UpP3/AN2KZj/rP9lv9r0Pf69eSrRtrE6adW+kjrqKKK5jcKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACs7W9Uj0jSJLt+XPyRLjIZyDgH24yfpWjXmHijVf7U15/Lfdbwfu48HIPq3Ujk9x1AFa0oc8jOpPlRk3NzPd3T3NzK0krnLM3eoqKK7zjCiiigAooooAKKKKACiiigAooooAKcjvHIskbsjqQyspwQR3BptFAHqHhnWv7Y0r982bqHCzYXAOc4YfUD8weMYraryTRtSfStZhvF3FAdsij+JD1GMjPqPcCvWUdJI1kjdXRgGVlOQQe4NcNanyvTY66U+ZajqKKKxNQooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDL8RX39n+G7qdW2yMvlx4fadzcZB9Ryfwrymu18fXf/HnYLJ6zOmPwU5/77/ziuKrtoRtG5yVneVgooorcyCiiigAooooAKKKKACiiigAooooAKKKKACvSfBt99r8NrA7ZktmMZy+47eqnHYc4H+7Xm1dR4Gu/J16S1aTas8ZwuM7mXkc9uN3+cVlWjeJpSdpHoVFFFcB2BRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAHm3jS487xU8ezb5Eax5znd/Fn2+9j8K56tvxb/yON5/wD/0BaxK9Gn8KOGfxMKKKKskKKKKACiiigAooooAKKKKACiiigAooooAK1PDlx9m8VWMmzdmQR4zj73y5/DOay6u6N/yMen/9fMf/AKEKmWzHHdHrtFFFead4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB5p4ygeHxZLIxUiZEkXHYY28/iprArsvH1ri5s75Vc7lMTHHyjByPxOW/KuNr0KTvBHFUVpMKKKK0ICiiigAooooAKKKKACiiigAooooAKKKKACtLw/A9z4osY0KgiYSfN6L8x/QGs2uk8EWvn+JDcMr7beMsGA43H5QD+Bb8qio7RbKgryR6NRRRXnHcFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAY3imyF74XuRhd8I89SxIxt69P9ncPxry6vaq8p8QaZ/ZOvS2yjELfvIv909up6HI59M11YeX2Tnrx6mXRRRXUc4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV6J4IshBoDXZC77lycgn7q8AH8d351wunWMmparBYxHDStgt/dHUn3wATivXYYY7e2jghXbHGoRVznAAwBXPiJWXKb0I63H0UUVxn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rxhvzFcZXbQjaN+5yVpXlYKKKK3MgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr1Dwvqv9qaCnmPuuIP3cmTkn0bqTyO56kGvL66bwRemDX2tCW2XKEYAH3l5BP4bvzrGtHmiaUpWkeiUUUVwnYFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAeU+I7j7T4qvpNm3EhjxnP3flz+OM1l0+aaS4uZJ5m3SSMXZsYySck0yvTirKxwN3dwooopiCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACp7O4+yajb3Wzf5Miybc4zg5xn8KgooA9qoqrps0lxotnPM26SSBHZsYySoJNWq8tqx6CCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAPFaKKK9Q88KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD13Rv+Rc0//r2j/wDQRV2qWjf8i5p//XtH/wCgirteZLdnetgooopDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA8Vooor1DzwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAPXdG/5FzT/wDr2j/9BFXapaN/yLmn/wDXtH/6CKu15kt2d62CiiikMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDxWiiivUPPCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA9d0b/kXNP/69o/8A0EVdqlo3/Iuaf/17R/8AoIq7XmS3Z3rYKKKKQwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAPHb+BLXVrq1jLFIpnjUt1IDEc1Xre8YWv2bxVMwVFWdVlUIMexz7kgn8awa9KLukzgkrNoKKKKoQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUVo6Fa/bfElnblUZTIGZXGQVX5iPxANJuyuNK7seqW0CWtlDaxlikSLGpbqQBjmpaKK8w7wooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDlvHVkZ9GhvVDE274bkYCtgZ/MKPxNefV7PNDHcW0kEy7o5FKMucZBGCK8k1PTp9L1OWznVsqfkYjG9ezD6//AFq7MPO65TmrR1uU6KKK6DAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK7PwFZHzLrUWDAACBDkYPRm468YX8zXI21tPd3SW1tE0krnCqvevW9OsY9N0qCxiOViXBb+8epPtkknFYV52jbubUY3dy1RRRXEdQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVg+J9B/tiwElsiC8i5Unguv9zP6jP6ZJreopxk4u6E0mrM8VorvPFHhf7Tv1LTY/3/3pYVH+s/2l/wBr1Hf69eDr0ITU1dHFODi7MKKKKskKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiuu8L+F/tOzUtSj/cfeihYf6z/AGm/2fQd/p1mc1FXZUYuTsjR8H6D9kthql0iGaZQYR1MakdfqQfwH1Irq6KK8+cnJ3Z2RioqyCiiipKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArntd8KWuqfv7Upa3QySwX5ZCcn5sd8/xfz4x0NFVGTi7oTimrM8dvbG7066NtewNFKAGwcHIPcEcGq9ex3Vna31sYLuBJoz/C4zg4xkeh5PIrlNQ8CRu7yaZd+XnkQzDIBz/eHIGPY9OtdUMQn8RzSotbHD0VrXfhrW7OTa9hLKCSA0A8wHHfjkfjismt009jJprcKKKKYgooooAKKKKACiiigAooooAKKKKACiiigAoorRtdC1i9wbfT5ypXeHcbFI9QWwD1pNpbjSb2M6pba2nu7pLa2iaSVzhVXvXXWXgJywbUb5QATlLcZyMcfMenPsa62x06x02ExWNskKnqRyW69SeT1PWsZ14rbU1jRb3Oe0HwfDabbrVAk8xXiAqCkZPr/eOPwHPXg11dFFckpuTuzojFRVkFFFFSUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABTJoYbiFoZ4kljbqjqGB79DT6KAKX9jaR/0CrL/vwv8AhR/Y2kf9Aqy/78L/AIVdop8z7isil/Y2kf8AQKsv+/C/4Uf2NpH/AECrL/vwv+FXaKOZ9wsil/Y2kf8AQKsv+/C/4Uf2NpH/AECrL/vwv+FXaKOZ9wsil/Y2kf8AQKsv+/C/4Uf2NpH/AECrL/vwv+FXaKOZ9wsil/Y2kf8AQKsv+/C/4Uf2NpH/AECrL/vwv+FXaKOZ9wsil/Y2kf8AQKsv+/C/4Uf2NpH/AECrL/vwv+FXaKOZ9wsil/Y2kf8AQKsv+/C/4Uf2NpH/AECrL/vwv+FXaKOZ9wsiKC2trWMx2tvFAhO4rGgUE+uBUtFFIYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFZn9oz/3Y/yP+NH9oz/3Y/yP+NVyiuadFZn9oz/3Y/yP+NH9oz/3Y/yP+NHKFzTorM/tGf8Aux/kf8aP7Rn/ALsf5H/GjlC5p0Vmf2jP/dj/ACP+NH9oz/3Y/wAj/jRyhc06KzP7Rn/ux/kf8aP7Rn/ux/kf8aOULmnRWZ/aM/8Adj/I/wCNH9oz/wB2P8j/AI0coXNOisz+0Z/7sf5H/Gj+0Z/7sf5H/GjlC5p0Vmf2jP8A3Y/yP+NH9oz/AN2P8j/jRyhc06KzP7Rn/ux/kf8AGj+0Z/7sf5H/ABo5QuadFZn9oz/3Y/yP+NH9oz/3Y/yP+NHKFzTorM/tGf8Aux/kf8aP7Rn/ALsf5H/GjlC5p0Vmf2jP/dj/ACP+NH9oz/3Y/wAj/jRyhc06KzP7Rn/ux/kf8aP7Rn/ux/kf8aOULmnRWZ/aM/8Adj/I/wCNH9oz/wB2P8j/AI0coXNOisz+0Z/7sf5H/Gj+0Z/7sf5H/GjlC5p0Vmf2jP8A3Y/yP+NH9oz/AN2P8j/jRyhc06KzP7Rn/ux/kf8AGj+0Z/7sf5H/ABo5QuadFZn9oz/3Y/yP+NH9oz/3Y/yP+NHKFzTorM/tGf8Aux/kf8aP7Rn/ALsf5H/GjlC5p0Vmf2jP/dj/ACP+NH9oz/3Y/wAj/jRyhc06KzP7Rn/ux/kf8aP7Rn/ux/kf8aOULmnRWZ/aM/8Adj/I/wCNH9oz/wB2P8j/AI0coXNOisz+0Z/7sf5H/Gj+0Z/7sf5H/GjlC5p0Vmf2jP8A3Y/yP+NH9oz/AN2P8j/jRyhc06KzP7Rn/ux/kf8AGj+0Z/7sf5H/ABo5Quf/2Q==" alt="证件照"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">一、个人信息</div>
+    <div class="info-grid">
+      <div class="info-item"><span class="label">姓&nbsp;&nbsp;&nbsp;&nbsp;名：</span><span class="value">王小明</span></div>
+      <div class="info-item"><span class="label">专&nbsp;&nbsp;&nbsp;&nbsp;业：</span><span class="value">软件工程</span></div>
+      <div class="info-item"><span class="label">联系电话：</span><span class="value">13800000000</span></div>
+      <div class="info-item"><span class="label">电子邮箱：</span><span class="value">wangxiaoming@example.com</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">二、专业课程</div>
+    <div class="courses-text">数据结构、操作系统、计算机网络、数据库原理、Java程序设计、Python程序设计、Web前端开发、软件工程、算法设计与分析等。</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">三、个人能力</div>
+    <table class="skills">
+      <thead>
+        <tr><th>技能方向</th><th>掌握情况</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Java</th><td>熟悉 Java 基础语法与面向对象编程，能够独立开发中小型 Web 应用。</td></tr>
+        <tr><th>Python</th><td>掌握 Python 基础，熟悉常用数据处理库，能够编写脚本提升效率。</td></tr>
+        <tr><th>MySQL</th><td>掌握数据库设计与增删改查，了解索引与事务的基本使用。</td></tr>
+        <tr><th>前端开发</th><td>熟悉 HTML、CSS、JavaScript，能够开发响应式页面。</td></tr>
+        <tr><th>Spring Boot</th><td>了解 Spring Boot 框架，能够搭建基础后端服务。</td></tr>
+        <tr><th>Git</th><td>熟练使用 Git 进行版本管理与团队协作。</td></tr>
+        <tr><th>Linux</th><td>熟悉常用 Linux 命令，能够完成服务器环境部署。</td></tr>
+        <tr><th>数据结构与算法</th><td>掌握常用数据结构与基础算法，能够完成常见算法题。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">四、项目经验</div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">1. 校园二手交易平台（课程设计）</span>
+        <span class="meta">
+          <span class="chip">项目类型：课程设计（团队合作）</span>
+          <span class="chip">涉及技术：Java、Spring Boot、MySQL、Vue</span>
+        </span>
+      </div>
+      <div class="p-line"><b>项目简介：</b>参与开发校园二手交易平台，负责后端接口设计与数据库建模，实现用户注册登录、商品发布、订单管理等功能。</div>
+      <div class="p-sub">主要工作：</div>
+      <ul class="p-list">
+        <li>设计数据库表结构与核心接口；</li>
+        <li>实现用户认证与商品增删改查；</li>
+        <li>与前端联调，完成接口测试；</li>
+        <li>撰写项目文档与答辩材料。</li>
+      </ul>
+      <div class="p-line"><b>项目收获：</b>熟悉了前后端分离开发流程，加深了对 RESTful 接口设计与数据库设计的理解。</div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">2. 个人博客系统（个人项目）</span>
+        <span class="meta">
+          <span class="chip">项目类型：个人项目（独立完成）</span>
+          <span class="chip">涉及技术：Python、Django、SQLite、Bootstrap</span>
+        </span>
+      </div>
+      <div class="p-line"><b>项目简介：</b>独立开发个人博客系统，支持文章发布、分类标签、评论与后台管理。</div>
+      <div class="p-sub">主要功能：</div>
+      <ul class="p-list">
+        <li>文章发布、编辑与删除；</li>
+        <li>分类与标签管理；</li>
+        <li>评论功能与后台审核；</li>
+        <li>响应式页面布局。</li>
+      </ul>
+      <div class="p-line"><b>项目收获：</b>掌握了 Web 全栈开发的基本流程，提升了独立完成项目的能力。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 第二页 ================= -->
+<div class="page">
+  <div class="section">
+    <div class="section-title">四、项目经验（续）</div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">3. 天气查询小程序（个人项目）</span>
+        <span class="meta">
+          <span class="chip">项目类型：个人项目（独立完成）</span>
+          <span class="chip">涉及技术：微信小程序、JavaScript、REST API</span>
+        </span>
+      </div>
+      <div class="p-line"><b>项目简介：</b>开发天气查询小程序，调用第三方天气 API 实现实时天气展示与多城市切换。</div>
+      <div class="p-sub">主要功能：</div>
+      <ul class="p-list">
+        <li>定位与城市搜索；</li>
+        <li>实时天气与预报展示；</li>
+        <li>多城市收藏管理。</li>
+      </ul>
+      <div class="p-line"><b>项目收获：</b>熟悉了小程序开发流程与第三方 API 对接。</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">五、专业相关获奖</div>
+    <div class="plain">校三等奖学金；院级编程竞赛二等奖。</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">六、个人选题兴趣方向</div>
+    <div class="dir-line">对后端开发与云原生方向较感兴趣，希望进一步提升分布式系统相关能力。目前比较关注的方向包括：</div>
+    <ul class="dir-list">
+      <li>微服务架构与容器化部署；</li>
+      <li>高并发场景下的性能优化；</li>
+      <li>数据库分库分表与读写分离。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">七、就业方向</div>
+    <div class="plain">希望从事后端开发或全栈开发方向的实习与工作，通过实践积累项目经验，提升工程能力。</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">八、自我评价</div>
+    <div class="plain">学习态度认真，专业基础扎实；喜欢动手实践，能够独立完成项目开发；具备良好的团队协作与沟通能力，对新技术保持热情，希望通过不断学习与实践提升自己的专业水平。</div>
+  </div>
+</div>
+
+</body>
+</html>
