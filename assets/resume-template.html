@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>个人简历</title>
+<style>
+  :root {
+    --blue-700: #1a4d80;
+    --blue-600: #2b6cb0;
+    --blue-500: #3d7fc4;
+    --blue-100: #eaf2fb;
+    --blue-50:  #f5f9ff;
+    --line:     #d6e5f5;
+    --ink:      #2b2b2b;
+    --muted:    #55606d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.5;
+    background: #eceff3;
+  }
+  @page { size: A4; margin: 0; }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 13mm 14mm 12mm;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ===== 头部 ===== */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 7px;
+    border-bottom: 2.5px solid var(--blue-600);
+    margin-bottom: 8px;
+  }
+  .header-left { flex: 1; }
+  .doc-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--blue-600);
+    border: 1px solid var(--blue-600);
+    border-radius: 3px;
+    padding: 1px 8px;
+    margin-bottom: 6px;
+  }
+  .name {
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--blue-700);
+    letter-spacing: 2px;
+    line-height: 1.15;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 3px;
+    margin-top: 8px;
+  }
+  .info-item { display: flex; }
+  .info-item .label {
+    color: var(--blue-600);
+    font-weight: 700;
+    white-space: nowrap;
+    width: 52px;
+  }
+  .info-item .value { color: var(--ink); }
+  .header-photo {
+    width: 27mm;
+    flex: 0 0 27mm;
+    margin-left: 14px;
+  }
+  .header-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+
+  /* ===== 章节标题 ===== */
+  .section { margin-bottom: 6px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-700);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    background: var(--blue-600);
+    border-radius: 2px;
+    margin-right: 7px;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 9px;
+  }
+
+  .courses-text { color: var(--ink); text-align: justify; }
+
+  /* ===== 技能表 ===== */
+  table.skills {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.skills th, table.skills td {
+    border: 1px solid var(--line);
+    padding: 3px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.skills thead th {
+    background: var(--blue-600);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  table.skills thead th:first-child { width: 26mm; }
+  table.skills tbody th {
+    background: var(--blue-50);
+    color: var(--blue-700);
+    font-weight: 700;
+    white-space: nowrap;
+    width: 26mm;
+  }
+  table.skills tbody tr:nth-child(even) th { background: #edf4fc; }
+  table.skills tbody td { color: var(--muted); }
+
+  /* ===== 项目卡片 ===== */
+  .project { margin-bottom: 6px; }
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .project-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-700);
+  }
+  .meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .meta .chip {
+    font-size: 10.5px;
+    color: var(--blue-600);
+    background: var(--blue-100);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0 6px;
+    line-height: 1.7;
+  }
+  .p-line { color: var(--muted); text-align: justify; margin-bottom: 2px; }
+  .p-line b { color: var(--ink); }
+  .p-sub { font-weight: 700; color: var(--blue-700); margin: 2px 0 1px; }
+  ul.p-list { margin: 0 0 2px 4px; list-style: none; }
+  ul.p-list li {
+    position: relative;
+    padding-left: 12px;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+  ul.p-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    background: var(--blue-500);
+    border-radius: 50%;
+  }
+
+  .plain { color: var(--muted); text-align: justify; }
+  .dir-line { color: var(--muted); text-align: justify; margin-bottom: 2px; }
+  ul.dir-list { margin: 2px 0 2px 4px; list-style: none; }
+  ul.dir-list li {
+    position: relative;
+    padding-left: 14px;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+  ul.dir-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    background: var(--blue-500);
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 第一页 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      <span class="doc-tag">个人简历</span>
+      <div class="name"><!-- 姓名 --></div>
+    </div>
+    <div class="header-photo"><img src="__PHOTO__" alt="证件照"></div>
+  </div>
+
+  <!-- 一、个人信息：2 列网格，按需增删 info-item；label 用全角空格对齐宽度 -->
+  <div class="section">
+    <div class="section-title">一、个人信息</div>
+    <div class="info-grid">
+      <div class="info-item"><span class="label">姓&nbsp;&nbsp;&nbsp;&nbsp;名：</span><span class="value"><!-- 值 --></span></div>
+      <div class="info-item"><span class="label">专&nbsp;&nbsp;&nbsp;&nbsp;业：</span><span class="value"><!-- 值 --></span></div>
+      <div class="info-item"><span class="label">联系电话：</span><span class="value"><!-- 值 --></span></div>
+      <div class="info-item"><span class="label">电子邮箱：</span><span class="value"><!-- 值 --></span></div>
+    </div>
+  </div>
+
+  <!-- 二、专业课程 -->
+  <div class="section">
+    <div class="section-title">二、专业课程</div>
+    <div class="courses-text"><!-- 课程，顿号分隔 --></div>
+  </div>
+
+  <!-- 三、个人能力：技能表格，按需复制 <tr> 行 -->
+  <div class="section">
+    <div class="section-title">三、个人能力</div>
+    <table class="skills">
+      <thead>
+        <tr><th>技能方向</th><th>掌握情况</th></tr>
+      </thead>
+      <tbody>
+        <tr><th><!-- 技能名 --></th><td><!-- 掌握情况描述 --></td></tr>
+        <!-- 复制上行 -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 四、项目经验：项目卡片，按需复制 .project 块 -->
+  <div class="section">
+    <div class="section-title">四、项目经验</div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title"><!-- 1. 项目名 --></span>
+        <span class="meta">
+          <span class="chip">项目类型：<!-- 类型 --></span>
+          <span class="chip">涉及技术：<!-- 技术 --></span>
+        </span>
+      </div>
+      <div class="p-line"><b>项目简介：</b><!-- 简介 --></div>
+      <div class="p-sub">主要工作：</div>
+      <ul class="p-list">
+        <li><!-- 要点 -->；</li>
+        <!-- 复制上行 -->
+      </ul>
+      <div class="p-line"><b>项目收获：</b><!-- 收获 --></div>
+    </div>
+
+    <!-- 复制上面的 .project 块 -->
+  </div>
+</div>
+
+<!-- ================= 第二页 ================= -->
+<div class="page">
+  <!-- 若项目经验跨页，第二页用"（续）"；否则删掉此块 -->
+  <div class="section">
+    <div class="section-title">四、项目经验（续）</div>
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title"><!-- N. 项目名 --></span>
+        <span class="meta">
+          <span class="chip">项目类型：<!-- 类型 --></span>
+          <span class="chip">开发技术：<!-- 技术 --></span>
+        </span>
+      </div>
+      <div class="p-line"><b>项目简介：</b><!-- 简介 --></div>
+      <div class="p-sub">主要功能：</div>
+      <ul class="p-list">
+        <li><!-- 要点 -->；</li>
+      </ul>
+      <div class="p-line"><b>项目收获：</b><!-- 收获 --></div>
+    </div>
+  </div>
+
+  <!-- 五、获奖 / 六、兴趣方向 / 七、就业方向 / 八、自我评价：按用户内容增删章节 -->
+  <div class="section">
+    <div class="section-title"><!-- 五、xxx --></div>
+    <div class="plain"><!-- 内容 --></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><!-- 六、xxx --></div>
+    <div class="dir-line"><!-- 描述 --></div>
+    <ul class="dir-list">
+      <li><!-- 条目 -->；</li>
+      <!-- 复制上行 -->
+    </ul>
+    <div class="dir-line"><!-- 补充 --></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><!-- 七、xxx --></div>
+    <div class="plain"><!-- 内容 --></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><!-- 八、xxx --></div>
+    <div class="plain"><!-- 内容 --></div>
+  </div>
+</div>
+
+</body>
+</html>
